@@ -80,6 +80,8 @@ check_precedence() {
     local apple_line=$(grep -n "Apple.list" "$CONVERSION_INI" | head -1 | cut -d: -f1)
     local cloudflare_line=$(grep -n "CloudflareProxy.list" "$CONVERSION_INI" | head -1 | cut -d: -f1)
     local proxmisc_line=$(grep -n "ProxyMisc.list" "$CONVERSION_INI" | head -1 | cut -d: -f1)
+    local xhs_line=$(grep -n "Xiaohongshu.list" "$CONVERSION_INI" | head -1 | cut -d: -f1)
+    local ban_easy_privacy_line=$(grep -n "BanEasyPrivacy.list" "$CONVERSION_INI" | head -1 | cut -d: -f1)
     
     if [[ -n "$appleai_line" && -n "$apple_line" ]]; then
         if [[ "$appleai_line" -lt "$apple_line" ]]; then
@@ -106,6 +108,51 @@ check_precedence() {
             log_warn "AppleAI.list should come before ProxyMisc.list"
         fi
     fi
+
+    if [[ -n "$xhs_line" && -n "$ban_easy_privacy_line" ]]; then
+        if [[ "$xhs_line" -lt "$ban_easy_privacy_line" ]]; then
+            log_pass "Xiaohongshu.list (line $xhs_line) precedes BanEasyPrivacy.list (line $ban_easy_privacy_line)"
+        else
+            log_fail "Xiaohongshu.list must come BEFORE BanEasyPrivacy.list to avoid cover-image false REJECT"
+        fi
+    else
+        log_fail "Could not find Xiaohongshu.list or BanEasyPrivacy.list in Conversion.ini"
+    fi
+
+    local xhs_count
+    xhs_count=$(grep -c "Xiaohongshu.list" "$CONVERSION_INI" || true)
+    if [[ "$xhs_count" -eq 1 ]]; then
+        log_pass "Xiaohongshu.list is referenced exactly once in Conversion.ini"
+    else
+        log_fail "Xiaohongshu.list should be referenced exactly once (found $xhs_count)"
+    fi
+}
+
+check_xiaohongshu_unban() {
+    log_info "Checking Xiaohongshu official CDN allowlist against 应用净化..."
+
+    local unban_file="$LIST_DIR/UnBan.list"
+    local xhs_file="$LIST_DIR/Xiaohongshu.list"
+
+    if grep -qE '^IP-CIDR,58\.220\.178\.127/32(,|$)' "$unban_file"; then
+        log_pass "UnBan.list allows official XHS CDN edge 58.220.178.127/32"
+    else
+        log_fail "UnBan.list missing IP-CIDR,58.220.178.127/32 (cover images false-REJECT)"
+    fi
+
+    local required_xhs_domains=(
+        "xiaohongshu.com"
+        "xhscdn.com"
+        "xhscdn.net"
+        "redcdn.net"
+    )
+    for domain in "${required_xhs_domains[@]}"; do
+        if grep -qE "^DOMAIN-SUFFIX,$domain$" "$xhs_file"; then
+            log_pass "Xiaohongshu.list covers: $domain"
+        else
+            log_fail "Xiaohongshu.list missing required domain: $domain"
+        fi
+    done
 }
 
 check_proxy_group() {
@@ -164,6 +211,9 @@ main() {
     echo ""
     
     check_precedence
+    echo ""
+
+    check_xiaohongshu_unban
     echo ""
     
     check_proxy_group

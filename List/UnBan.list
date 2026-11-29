@@ -1,5 +1,10 @@
 # Unbreak 白名单 不应该被广告链接的网站
 
+# 小红书官方 CDN 边缘（电信共享节点；SNI ci.xiaohongshu.com → *.xiaohongshu.com）
+# BanEasyPrivacy 本身无此 IP，但 fake-ip-mix / SNI 嗅探关联到隐私域名时会按 应用净化 REJECT；
+# UnBan 在 BanEasyPrivacy 之前，裸 IP HTTPS 封面图必须放行。
+IP-CIDR,58.220.178.127/32,no-resolve
+
 # Cloudflare Tunnel / home desk
 DOMAIN-SUFFIX,argotunnel.com
 DOMAIN-SUFFIX,cfargotunnel.com
