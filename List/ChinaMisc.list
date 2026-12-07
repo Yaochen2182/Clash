@@ -40,6 +40,7 @@ DOMAIN-SUFFIX,galaxyappstore.com
 DOMAIN-SUFFIX,getui.net
 DOMAIN-SUFFIX,ghproxy.monkeyray.net
 DOMAIN-SUFFIX,gitv.tv
+DOMAIN-SUFFIX,globalsign.com
 DOMAIN-SUFFIX,goofish.com
 DOMAIN-SUFFIX,greennet-inc.com
 DOMAIN-SUFFIX,gshdw.cyou
@@ -71,8 +72,6 @@ DOMAIN-SUFFIX,mtmt.tech
 DOMAIN-SUFFIX,my-imcloud.com
 DOMAIN-SUFFIX,ndcpp.com
 DOMAIN,ocsp.digicert.com
-DOMAIN,ocsp.globalsign.com
-DOMAIN,ocsp2.globalsign.com
 DOMAIN-SUFFIX,openinstall.io
 DOMAIN-SUFFIX,oray.com
 DOMAIN-SUFFIX,oray.net
