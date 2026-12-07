@@ -1,4 +1,5 @@
 # > 小红书 / RedNote
+DOMAIN-SUFFIX,redcdn.net
 DOMAIN-SUFFIX,redelight.biz
 DOMAIN-SUFFIX,redelight.cn
 DOMAIN-SUFFIX,redelight.com.cn
@@ -8,7 +9,7 @@ DOMAIN-SUFFIX,rednote.com
 DOMAIN-SUFFIX,redselect.cn
 DOMAIN-SUFFIX,redselect.com.cn
 DOMAIN-SUFFIX,rnote.com
-DOMAIN-SUFFIX,redcdn.net
+DOMAIN-SUFFIX,tliveapp.com
 DOMAIN-SUFFIX,xhscdn.com
 DOMAIN-SUFFIX,xhscdn.net
 DOMAIN-SUFFIX,xhsdns.com
