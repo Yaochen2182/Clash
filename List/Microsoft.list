@@ -612,3 +612,6 @@ DOMAIN-SUFFIX,mwf-service.akamaized.net
 DOMAIN-SUFFIX,officecdn-microsoft-com.akamaized.net
 DOMAIN-SUFFIX,statics-marketingsites-eus-ms-com.akamaized.net
 DOMAIN-SUFFIX,statics-marketingsites-wcus-ms-com.akamaized.net
+DOMAIN-SUFFIX,microsoftapp.net
+DOMAIN-SUFFIX,whiteboard.ms
+DOMAIN-SUFFIX,officeppe.com
