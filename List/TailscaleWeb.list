@@ -1,0 +1,8 @@
+# > TailscaleWeb — 官网 / 管理后台 / 安装包，走代理
+# 必须排在 Tailscale.list 之前；只用精确 DOMAIN，不影响 controlplane 与 derp*.tailscale.com 直连
+# 客户端 ControlURL 为 controlplane.tailscale.com；login.tailscale.com 只用于网页后台和浏览器登录
+
+DOMAIN,tailscale.com
+DOMAIN,www.tailscale.com
+DOMAIN,login.tailscale.com
+DOMAIN,pkgs.tailscale.com

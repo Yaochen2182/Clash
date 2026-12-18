@@ -19,6 +19,7 @@ List/                   # 自定义规则文件（全部扁平存放）
 │   ├── ChinaMisc.list      # 国内直连杂项
 │   └── ChinaIP.list        # 国内直连 IP
 ├── proxy/ 逻辑分组
+│   ├── TailscaleWeb.list   # Tailscale 官网 / 后台（排在 Tailscale.list 前）
 │   ├── Cursor.list         # Cursor IDE
 │   ├── GitHub.list         # GitHub + 镜像
 │   ├── CloudflareProxy.list
